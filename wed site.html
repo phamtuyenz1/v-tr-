@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Web Vũ Trụ Của Tôi</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #050510;
+            color: #f4f4f9;
+            padding-bottom: 70px;
+        }
+        header {
+            background: linear-gradient(135deg, #0f0c29, #24243e);
+            color: #e0e0e0;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid #1a1a3a;
+        }
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+            color: #00d2ff;
+        }
+        nav {
+            background-color: #111122;
+            display: flex;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        nav a {
+            display: block;
+            color: #ccc;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        nav a:hover {
+            background-color: #00d2ff;
+            color: #000;
+        }
+        .container {
+            padding: 20px;
+            max-width: 800px;
+            margin: 20px auto;
+            background: #0d0d1a;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.15);
+            border-radius: 12px;
+            border: 1px solid #1a1a3a;
+        }
+        .section-title {
+            color: #00d2ff;
+            border-bottom: 2px solid #00d2ff;
+            padding-bottom: 8px;
+            margin-top: 10px;
+        }
+        .about-section {
+            line-height: 1.6;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+        
+        /* KHU VỰC HIỂN THỊ VÀ TẢI ẢNH */
+        .universe-image-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .universe-image-container img {
+            max-width: 100%;
+            max-height: 450px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+            margin-top: 15px;
+            object-fit: cover;
+        }
+
+        /* TÙY CHỈNH KHU VỰC UPLOAD */
+        .upload-section {
+            background-color: #121225;
+            padding: 25px;
+            border-radius: 8px;
+            border: 2px dashed #00d2ff;
+            text-align: center;
+            margin-top: 25px;
+        }
+        .file-input {
+            display: none;
+        }
+        .custom-file-upload {
+            display: inline-block;
+            padding: 12px 24px;
+            cursor: pointer;
+            background: linear-gradient(45deg, #0077ff, #00d2ff);
+            color: white;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .custom-file-upload:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.6);
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #0a0a14;
+            color: #888;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            border-top: 1px solid #1a1a3a;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Đầu trang -->
+    <header>
+        <h1>Chào Mừng Đến Với Vũ Trụ Của Tôi</h1>
+        <p>Tải và khám phá không gian vũ trụ huyền bí theo cách của bạn!</p>
+    </header>
+
+    <!-- Thanh điều hướng -->
+    <nav>
+        <a href="#about">Về Tôi</a>
+        <a href="#gallery">Thư Viện Ảnh</a>
+        <a href="#upload">Tải Ảnh Lên</a>
+    </nav>
+
+    <!-- Nội dung chính -->
+    <div class="container">
+        
+        <!-- PHẦN VỀ TÔI -->
+        <div class="about-section" id="about">
+            <h2 class="section-title">Về Tôi</h2>
+            <p>Xin chào! Tôi là người đam mê thiên văn học và vẻ đẹp tuyệt mỹ của vũ trụ. Trang web này được tạo ra để lưu trữ, chia sẻ và chiêm ngưỡng những khoảng khắc ấn tượng của không gian bao la — từ những thiên hà xa xôi cho đến các vì sao rực rỡ.</p>
+        </div>
+
+        <hr style="border-color: #1a1a3a;">
+
+        <!-- HIỂN THỊ HÌNH ẢNH MẶC ĐỊNH -->
+        <div class="universe-image-container" id="gallery">
+            <h2 class="section-title">Thư Viện Ảnh</h2>
+            <img id="preview-img" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1000&auto=format&fit=crop" alt="Hình ảnh vũ trụ">
+        </div>
+
+        <hr style="border-color: #1a1a3a;">
+
+        <!-- NÚT TẢI ẢNH LÊN -->
+        <div class="upload-section" id="upload">
+            <h2 class="section-title" style="border: none; padding: 0;">Tải Ảnh Của Bạn Lên Đây</h2>
+            <p style="color: #aaa; font-size: 0.95em; margin-bottom: 20px;">Chọn tệp ảnh từ máy tính hoặc điện thoại để thay đổi góc nhìn vũ trụ của bạn.</p>
+            
+            <label for="image-upload" class="custom-file-upload">
+                📁 Chọn Ảnh Từ Thiết Bị
+            </label>
+            <input type="file" id="image-upload" class="file-input" accept="image/*" onchange="hienThiAnhDaChon(event)">
+        </div>
+
+    </div>
+
+    <!-- Chân trang -->
+    <footer>
+        <p>© 2026 Trang web xem và tải ảnh vũ trụ</p>
+    </footer>
+
+    <!-- JAVASCRIPT: XỬ LÝ ĐỌC VÀ HIỂN THỊ ẢNH -->
+    <script>
+        function hienThiAnhDaChon(event) {
+            const input = event.target;
+            
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const imgElement = document.getElementById('preview-img');
+                    imgElement.src = e.target.result;
+                }
+                
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+
+</body>
+</html>
